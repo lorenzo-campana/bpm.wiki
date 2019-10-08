@@ -187,50 +187,60 @@ void set_position (uint8_t position)
 USB ia a more simple and robust way of communicating with the XMC than UART. To configure the communication we need to add to our project the "USBD_VCOM" APP; DAVE will automatically add the "USBD" APP, that can be edited to change the settings. For this example we don't need to change anything in the setting. Generate the code, and copy the following code in the ``main.c`` file.
 
 ```c
-#include <DAVE.h>
- int8_t RxBuffer[64] = { 0 };
- int8_t TxBuffer[64] = { 0 };
- uint8_t Bytes;
+ #include <DAVE.h>
 
-
+ int8_t rx_buffer[64] = { 0 };
+ int8_t tx_buffer[64] = { 0 };
 
  int main(void)
  {
-   DAVE_STATUS_t status;
+   DAVE_STATUS_t init_status;
+   uint16_t bytes = 0;
 
-   status = DAVE_Init();
-   if (status == DAVE_STATUS_FAILURE)
+   init_status = DAVE_Init();
+
+   if (init_status == DAVE_STATUS_SUCCESS)
    {
-     XMC_DEBUG(("DAVE Apps initialization failed with status %d\n", status));
-     while (1U)
+     if (USBD_VCOM_Connect() != USBD_VCOM_STATUS_SUCCESS)
      {
-     }
-   }
-
-
-   if(USBD_VCOM_Connect() != USBD_VCOM_STATUS_SUCCESS)
-   {
        return -1;
-   }
-
-   while(!USBD_VCOM_IsEnumDone());
-
-   while (1U)
-   {
-     Bytes = USBD_VCOM_BytesReceived();
-
-     if (Bytes)
-     {
-
-       USBD_VCOM_ReceiveByte(&RxBuffer[0]);
-
-       USBD_VCOM_SendByte(RxBuffer[0]);
-
      }
-     CDC_Device_USBTask(&USBD_VCOM_cdc_interface);
+
+     while (!USBD_VCOM_IsEnumDone());
+
+     while(1U)
+     {
+       bytes = USBD_VCOM_BytesReceived();
+
+       if (bytes)
+       {
+         if (bytes == 1)
+         {
+           USBD_VCOM_ReceiveByte(&rx_buffer[0]);
+
+           USBD_VCOM_SendByte(rx_buffer[0]);
+
+         }
+         else
+         {
+           USBD_VCOM_ReceiveData(rx_buffer, bytes);
+           memcpy(tx_buffer, rx_buffer, bytes);
+           USBD_VCOM_SendData((const int8_t *)&tx_buffer[0], bytes);
+         }
+
+       }
+       CDC_Device_USBTask(&USBD_VCOM_cdc_interface);
+     }
+   }
+   else
+   {
+     XMC_DEBUG("main: Application initialization failed");
+     while(1U)
+     {
+     }
    }
 
-   return 1;
+   return 1U;
  }
 
 ```
