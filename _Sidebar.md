@@ -3,5 +3,6 @@
   - [Raspberry Pi](https://github.com/lorenzo-campana/bpm/wiki/Raspberry-Pi-configuration)
   - [EPICS](https://github.com/lorenzo-campana/bpm/wiki/EPICS)
   - [Arduino](https://github.com/lorenzo-campana/bpm/wiki/Arduino)
+    - [Arduino project](https://github.com/lorenzo-campana/bpm/wiki/Arduino---Pi-16-channel-multiplexer-controller)
   - [XMC 4700](https://github.com/lorenzo-campana/bpm/wiki/Infineon-XMC-4700)
   
