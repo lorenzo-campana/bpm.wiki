@@ -67,9 +67,15 @@ Double click on interrupt_dwell_time and change the setting in this way:
 Add two TIMER APP. Rename one "timer_dwel_time" and the other "timer_global_delay". For each of them in the "General Setting"tab uncheck the "Start after initialization" option, while in the "Event Setting" tab check the "Time interval event" option. Now right click on one of them and select "HW Signal Connections". In the connections windows connect the timer with its corresponding interrupt, as you can see in the following images:
 
 <p align="center">
-  <img style="float: right;" src="https://i.imgur.com/6TECrfL.png" width="500">
+  <img style="float: right;" src="https://i.imgur.com/6TECrfL.png" width="800">
 </p>
 
 <p align="center">
-  <img style="float: right;" src="https://i.imgur.com/zAQJbhT.png" width="500">
+  <img style="float: right;" src="https://i.imgur.com/zAQJbhT.png" width="800">
+</p>
+
+Then add a PIN_INTERRUPT APP. Double click on it and modify the "General Setting" as you can see in the following image:
+
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/8fqyf54.png" width="400">
 </p>
