@@ -1,6 +1,11 @@
+Arduino is a simple to use and inexpensive microcontroller. For our project we will use an Arduino UNO; a very useful and well put together first step guide is available on the [Arduino official site](https://www.arduino.cc/en/Guide/ArduinoUno).
 
-Now we need to write the code that will go inside the arduino. The following code is an example:
+**NB:** the Arduino boards are not industrial microcontroller, so they aren't completely reliable. They are inexpensive and tailored toward hobbyist. That said, they are really cheap and simple to program, so we used an Arduino Uno to create a prototype project, a proof of concept that a microcontroller can be use for our needs. 
+For all this reason the final project will use an Infineon XMC 4700 microcontroller.
 
+## Arduino serial communication
+
+The following code is an example on how to implement a serial communication between the Arduino and a Raspberry Pi with Epics installed and configured. To function properly, the Arduino must be connected to a Pi with a protocol configured, as explained in [this](https://github.com/lorenzo-campana/bpm/wiki/EPICS#serial-communication-between-pi-and-a-microcontroller) guide.
 ```c
 String input = "";
 int parameter;
