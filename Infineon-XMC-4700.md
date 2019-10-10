@@ -3,6 +3,7 @@ This document is a step by step documentation on how to configure a [XMC 4700 re
 - DAVE Installation
 - UART Communication
 - LCD Display control
+- USB communication
 
 ## Dave Installation and first steps
 
