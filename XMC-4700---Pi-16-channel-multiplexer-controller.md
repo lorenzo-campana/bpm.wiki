@@ -46,13 +46,30 @@ For out project we will need 5 DIGITAL_IO APP; add them and rename them D0 to D4
 
 Now right click on the app and click on "Manual Pin Allocator". Select the desired output pin for each of the DIGITAL_IO APP.
 
-###Interrupt
+### Interrupt
 
-Add two INTERRUPT APP to the project. Rename one to "interrupt_dwell_time" and the other to "interrupt_global_delay". Double click on interrupt_global_delay and chanche the setting in this way:
+Add two INTERRUPT APP to the project. Rename one to "interrupt_dwell_time" and the other to "interrupt_global_delay". 
+
+Double click on interrupt_global_delay and change the setting in this way:
 
 <p align="center">
   <img style="float: right;" src="https://i.imgur.com/tLaROg6.png" width="400">
 </p>
 
+Double click on interrupt_dwell_time and change the setting in this way:
 
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/vUTi7TD.png" width="400">
+</p>
 
+### Timer
+
+Add two TIMER APP. Rename one "timer_dwel_time" and the other "timer_global_delay". For each of them in the "General Setting"tab uncheck the "Start after initialization" option, while in the "Event Setting" tab check the "Time interval event" option. Now right click on one of them and select "HW Signal Connections". In the connections windows connect the timer with its corresponding interrupt, as you can see in the following images:
+
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/6TECrfL.png" width="500">
+</p>
+
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/zAQJbhT.png" width="500">
+</p>
