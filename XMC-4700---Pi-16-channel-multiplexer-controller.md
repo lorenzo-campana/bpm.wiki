@@ -27,6 +27,22 @@ AUTO mode is instead implemented using interrupts. The program uses two differen
 
 ## Step by step guide
 
+The project will use various DAVE APP:
+
+- USBD_VCOM for the USB communication
+- DIGITAL_IO for signal output
+- TIMER 
+- INTERRUPT 
+
+### USB communication
+Let's start with the easiest APP. Add the USBD_VCOM APP from the browser. DAVE will automatically add a USBD APP and connect it to the clock APP. The USB doesn't need any configuration, it's ready to use and you don't even need to wire any pin to it.
+
+### Digital output
+For out project we will need 5 DIGITAL_IO APP; add them and rename them D0 to D4. Configure them all the same way as you can see in the following image:
+
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/nyNTTya.png" width="400">
+</p>
 
 
 
