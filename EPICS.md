@@ -237,6 +237,7 @@ void my_interrupt()
 ```
 
 ## Serial libraries: StreamDevice and ASYNC
+
 If we want the pi to comunicate with a microcontroller we will need two additional libraries: ASYNC and StreamDevice. With this two piece of software we will be able to setup a serial comunication between the epics ioc on the pi and the microcontroller. This is useful if you need to run a real time program on a more stable system; The pi will handle the IOC and will send to the microcontroller the parameter, while the microcontroller will execute the program.
 
 Let-s install the libraries. Enter in the ``~/Downloads`` folder and the download the files with this two command:
@@ -283,7 +284,7 @@ ASYN=/home/pi/base-3.14.12.7/modules/asyn
 
 To finish the installation run ``make`` in ``~/base-3.14.12.7/modules/stream``. Once this completes, ``cd`` into ``StreamDevice-2-6``, and run ``make`` again.
 
-## Serial communication between Pi and Arduino
+## Serial communication between Pi and a microcontroller
 The first thing to do is to tell our epics application where are the two libraries that we just installed. To do so, edit the ``RELEASE`` file located in ``~/my_app/configure/`` and add the following lines of code:
 
 ```
