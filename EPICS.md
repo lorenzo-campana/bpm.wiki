@@ -19,7 +19,7 @@ cd ~/VisualDCT-2.8.1
 java -cp VisualDCT.jar com.cosylab.vdct.VisualDCT
 ```
 
-## Set up a soft link
+### Set up a soft link
 
 In order to acces our ``base`` folder more easily we can set up a soft link with the following command:
 
