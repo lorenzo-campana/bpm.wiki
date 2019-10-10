@@ -1,5 +1,5 @@
 
-### Arduino integration
+## Arduino integration
 
 If we want the pi to comunicate with the arduino we will need two additional libraries: ASYNC and StreamDevice. With this two piece of software we will be able to setup a serial comunication between the epics ioc on the pi and the arduino. This is usefull if you need to run a real time program on a more stable system; The pi will handle the IOC and will send the arduino the parameter, while the arduino will execute the program.
 
@@ -47,7 +47,7 @@ ASYN=/home/pi/base-3.14.12.7/modules/asyn
 
 To finish the installation run ``make`` in ``~/base-3.14.12.7/modules/stream``. Once this completes, ``cd`` into ``StreamDevice-2-6``, and run ``make`` again.
 
-### Serial communication between Pi and Arduino
+## Serial communication between Pi and Arduino
 The first thing to do is to tell our epics application ehere are the two libraries that we just installed. To do so, edit the ``RELEASE`` file located in ``~/my_app/configure/`` and add the following lines of code:
 
 ```
@@ -157,7 +157,7 @@ In the ``setup()`` we setup the serial comunication. In the ``loop()`` the ardui
 
 This code, together with the proto file, connects the two records that we created to the serial, allowing the arduino to read and write them. 
 
-### Arduino + Pi 16 channel multiplexer controller
+## Arduino + Pi 16 channel multiplexer controller
 In this github repository you can find all the file necessary to create an EPICS application that can comunicate to an arduino in order to control a minicircuits [USB / TTL RF SP16T Switch](https://www.minicircuits.com/pdfs/USB-1SP16T-83H.pdf), a 16 channel multiplexer in two different modes:
 - Manual mode: you can set the channel that you want to output
 - Automatic mode: you can select one or more channels and the arduino will continuously switch between them, after it detects a trigger signal. you can set how long a channel is selected as output (dwell time), how many times you want to switch between the selected channels (cycles), and the delay from the trigger signal.
