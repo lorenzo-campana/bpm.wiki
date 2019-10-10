@@ -115,7 +115,7 @@ DB += my_database.db
 ```
 Save and exit with ``Ctrl = X`` then ``Y`` and ``Enter``. In this way the ``make`` command will know what database it need to use when compiling the application.
 
-## Subroutine records
+### Subroutine records
 
 
 In this section i will explain how a subroutine record works. A subroutine is a special epics record that can execute ``C`` code. This code will be stored in the ``/home/user/my_app/my_appApp/src`` folder. To create the source code for the subroutine go in the ``src`` folder and create a ``my_subroutine.c`` file using ``nano``. Inside the file write the following code:
@@ -180,7 +180,7 @@ dbLoadRecords("db/my_database.db")
 
 After creating the record remember to compile it using ``make`` in the top folder of your application (``/home/user/my_app``).
 
-## Adding record to the database
+### Adding records to the database
 
 :Right now we only have a subroutine record in our database. In order to add other PV (the equivalent of variables for the database) we will use VisualDCT. Open the Java program (use the lines of code at the end of the **EPICS installation** chapter) and from the file browser open the ``.dbd`` file ``my_app.db`` located in ``/home/user/my_app/dbd``. After this you should see a black windows with white dots. Now open the database file with file -> Open... and in the file browser open the ``my_database.db`` file located in ``/home/user/my_app/my_appApp/Db``. 
 
