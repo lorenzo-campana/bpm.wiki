@@ -50,7 +50,7 @@ After this we need to compile the application. As we did for the ``base`` folder
 
 Now in the ``my_app`` folder we should have all the file that we need to set up a database.
 
-## Adding PATH to the .bashrc file
+### Adding PATH to the .bashrc file
 The last thing we need to do is add some ``PATH`` in the ``.bashrc`` file. This file contains the commands that are executed when you open a new terminal. **WARNING:** the ``.bashrc`` file contains critical information for the terminal. If you mess up this file, the terminal won't work anymore. For this reason before editing it create a backup with this commands:
 
 ```shell
