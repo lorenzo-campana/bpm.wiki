@@ -18,9 +18,11 @@ The default value of the letter for the parameters are:
 
 The code for the communication in put inside of an infinite loop in the main application; it waits for one or more bytes to come through the serial and then update the corresponding parameter. When you change the ``channel_select`` parameter when you are in MANUAL mode, the program will also change the output immediately.
 
-AUTO mode is instead implemented using interrupts. The program uses two different timer, both from the same CCU4 APP, connected to 2 time event interrupt. The timers are concatenated as we can see in the following image:
+AUTO mode is instead implemented using interrupts. The program uses two different timer, both from the same CCU4 APP, connected to 2 time event interrupt. The timers are concatenated and they start when an external trigger signal connected to a pin interrupt arrives. We can see the timer structure in the following image:
 
-
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/whIZQEF.png" width="1000">
+</p>
 
 
 ## Step by step guide
