@@ -44,5 +44,15 @@ For out project we will need 5 DIGITAL_IO APP; add them and rename them D0 to D4
   <img style="float: right;" src="https://i.imgur.com/nyNTTya.png" width="400">
 </p>
 
+Now right click on the app and click on "Manual Pin Allocator". Select the desired output pin for each of the DIGITAL_IO APP.
+
+###Interrupt
+
+Add two INTERRUPT APP to the project. Rename one to "interrupt_dwell_time" and the other to "interrupt_global_delay". Double click on interrupt_global_delay and chanche the setting in this way:
+
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/tLaROg6.png" width="400">
+</p>
+
 
 
