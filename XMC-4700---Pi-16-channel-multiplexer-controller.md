@@ -77,5 +77,19 @@ Add two TIMER APP. Rename one "timer_dwel_time" and the other "timer_global_dela
 Then add a PIN_INTERRUPT APP. Double click on it and modify the "General Setting" as you can see in the following image:
 
 <p align="center">
-  <img style="float: right;" src="https://i.imgur.com/8fqyf54.png" width="400">
+  <img style="float: right;" src="https://i.imgur.com/8fqyf54.png" width="300">
 </p>
+
+Finally connect this last interrupt to a pin using the "Manual Pin Allocator".
+
+
+## Upload and use
+
+
+Generate the code and open the ``main.c``. Delete everything and copy [this](https://github.com/lorenzo-campana/bpm/blob/master/bpm_switch.zip?raw=true) code. Before building the project, make sure the "APP Dependency" tab looks like this:
+
+<p align="center">
+  <img style="float: right;" src="https://i.imgur.com/irN7HPJ.png" width="1000">
+</p>
+
+Connect both the debugger and the main usb port to the pc and upload the code using the debugger window. We can now test the switch using Hterm to send command to the XMC 4700. 
