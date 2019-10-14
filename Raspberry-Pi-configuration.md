@@ -45,3 +45,21 @@ after this your visudo file will look like this:
 </p>
 
 After that exit pressing ``Ctrl + X`` and save the file pressing ``Y`` and then ``Enter``.
+
+
+### Shut down the device
+
+In order to shut down the device remotely, the pi must be connected to the network through an ethernet cable. If the device's IP is registered on the network you will be able to ssh into it from another computer. Open a terminal on the other device and type
+
+```shell
+ssh pi@bpmswitch1
+```
+
+
+Enter the password for the "pi" user, and shutdown the machine using 
+
+```shell
+sudo shutdown 0
+```
+
+Wait for the green led to shut off before unplugging the power cable.
