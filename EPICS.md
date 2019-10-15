@@ -353,3 +353,8 @@ These lines configure a serial connection called “SERIALPORT”, linked to /de
 In this same file (``st.cmd``), change any references to $(TOP) to ``/home/pi/my_app``, and any references to $(IOC) to ``iocmy_app``.
 
 Finally go to ``~/my_app`` and ``make``.
+
+
+## BPM Switch app download
+
+[Here](https://github.com/lorenzo-campana/bpm/blob/master/bpm_switch_epics_app.zip?raw=true) ypu can find the full EPICS app folder for the bpm switch project described in the next sections of the wiki.
