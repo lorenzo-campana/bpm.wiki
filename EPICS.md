@@ -10,7 +10,7 @@ cd ~/base-3.14.12.7
 make
 ```
 
-Now we need to install a java based graphic interface called [VisualDCT](https://github.com/epics-extensions/VisualDCT/releases). Download the [latest version](VisualDCT-2.8.1-distribution.tar.gz) and extrct it your home folder like ``EPICS Base``.
+Now we need to install a java based graphic interface called [VisualDCT](https://github.com/epics-extensions/VisualDCT/releases). Download the [latest version](VisualDCT-2.8.1-distribution.tar.gz) and extract it in your home folder like we did for EPICS Base.
 
 To open the graphic interface and visualize database, just type the following command:
 
@@ -26,7 +26,7 @@ In order to acces our ``base`` folder more easily we can set up a soft link with
 ```shell
 ln -s /home/user/base-3.14.12.7/ /home/user/epics
 ```
-In this way we can acces our ``base-3.14.12.7`` folder just by writing ``cd epics``
+In this way we can go in our ``base-3.14.12.7`` folder just by writing ``cd epics``
 
 ## Create a EPICS application
 
@@ -46,12 +46,12 @@ After that we can run the script with the following command:
 ```
 When executing the second link the prompt will ask you what application the ioc should boot. Juest press ``Enter`` to set the default value and continue. 
 
-After this we need to compile the application. As we did for the ``base`` folder, we will use the ``make command``. Navigate in the ``my_app`` folder and type in ``make``.
+After this we need to compile the application. As we did for the ``base`` folder, we will use the ``make`` command. Navigate in the ``my_app`` folder and type in ``make``.
 
 Now in the ``my_app`` folder we should have all the file that we need to set up a database.
 
 ### Adding PATH to the .bashrc file
-The last thing we need to do is add some ``PATH`` in the ``.bashrc`` file. This file contains the commands that are executed when you open a new terminal. **WARNING:** the ``.bashrc`` file contains critical information for the terminal. If you mess up this file, the terminal won't work anymore. For this reason before editing it create a backup with this commands:
+The last thing we need to do is add some ``PATH`` in the ``.bashrc`` file. This file contains the commands that are executed when you open a new terminal. **WARNING:** the ``.bashrc`` file contains critical information for the terminal. If you mess up this file, the terminal won't work anymore. For this reason before editing it, create a backup with this commands:
 
 ```shell
 cd 
@@ -65,7 +65,7 @@ nano .bashrc
  
 ```
 
-Finally scroll to the bottom of the file and add the following code as the last line:
+Scroll to the bottom of the file and add the following code:
 
 ```shell
 PATH=/home/user/base-3.14.12.7/bin/linux-arm:$PATH
@@ -80,13 +80,12 @@ Save and close the file pressing ``Ctrl + X`` then ``Y`` and ``Enter``
 We now need to create the database that will store all the record that we need for our application. We can do this in two ways:
 1. Using the VisualDCT tool 
 2. Writing the ``.db`` file manually
-a To initialize the database we will write the file ourself. In the future we will use VisualDCT to modify and add record to the database. 
+To initialize the database we will write the file ourself. In the future we will use VisualDCT to modify and add record to the database. 
 
 The database files will be store in ``/my_app/my_appApp/Db``. Navigate in this folder and create a database file ``my_database.db`` using the ``nano`` command:
 
 
 ```shell
-
 cd ~/my_app/my_appApp/Db
 nano my_database.bd
 ```
@@ -117,8 +116,7 @@ Save and exit with ``Ctrl = X`` then ``Y`` and ``Enter``. In this way the ``make
 
 ### Subroutine records
 
-
-In this section i will explain how a subroutine record works. A subroutine is a special epics record that can execute ``C`` code. This code will be stored in the ``/home/user/my_app/my_appApp/src`` folder. To create the source code for the subroutine go in the ``src`` folder and create a ``my_subroutine.c`` file using ``nano``. Inside the file write the following code:
+A subroutine is a special epics record that can execute ``C`` code. This code will be stored in the ``/home/user/my_app/my_appApp/src`` folder. To create the source code for the subroutine go in the ``src`` folder and create a ``my_subroutine.c`` file using ``nano``. Inside the file write the following code:
 
 
 
@@ -157,7 +155,7 @@ function(my_subProcess)
  
 Then exit and save the file.
 
-Now we need to edit the ``Makefile`` inside thr ``src`` folder with the new file we just created. Open it with ``nano`` and under the comment 
+Now we need to edit the ``Makefile`` inside the ``src`` folder with the new file we just created. Open it with ``nano`` and under the comment 
 ```c
 #my_app.dbd will be made up from these files:
 my_app_DBD += base.dbd
@@ -182,7 +180,7 @@ After creating the record remember to compile it using ``make`` in the top folde
 
 ### Adding records to the database
 
-:Right now we only have a subroutine record in our database. In order to add other PV (the equivalent of variables for the database) we will use VisualDCT. Open the Java program (use the lines of code at the end of the **EPICS installation** chapter) and from the file browser open the ``.dbd`` file ``my_app.db`` located in ``/home/user/my_app/dbd``. After this you should see a black windows with white dots. Now open the database file with file -> Open... and in the file browser open the ``my_database.db`` file located in ``/home/user/my_app/my_appApp/Db``. 
+Right now we only have a subroutine record in our database. In order to add other PV (the equivalent of variables for the database) we will use VisualDCT. Open the Java program (use the lines of code at the end of the **EPICS installation** chapter) and from the file browser open the ``.dbd`` file ``my_app.db`` located in ``/home/user/my_app/dbd``. After this you should see a black windows with white dots. Now open the database file with file -> Open... and in the file browser open the ``my_database.db`` file located in ``/home/user/my_app/my_appApp/Db``. 
 
 Inside the database we should have the subroutine records that we created in the previous chapter. In VisualDCT records appear as boxes with the type of record on the top, followed by the name of the record and its attribute in the lower part. 
 
@@ -215,18 +213,18 @@ While the ioc is running open another terminal. From there you can access the va
 
 ## Adding libraries to your epics application: wiringPi
 
-To control the GPIO pin of the pi through epics we need to install an externa library called WiringPi. To install the library you just need to edit the ``Makefile`` located in ``/home/pi/my_app/my_appApp/src`` and add the following line at the end of the file:
+To control the GPIO pin of the pi through epics we need to install an external library called WiringPi. To install the library you just need to edit the ``Makefile`` located in ``/home/pi/my_app/my_appApp/src`` and add the following line at the end of the file:
 
  ```
  my_app_LIBS += wiringPi
  ```
  
- Remember to always ``make``  the application after you commit ny change.
+ Remember to always ``make``  the application after you commit any change.
  
- With this library we can use the following command while programming our subroutine in C:
+ With this library we can use the following command while programming our subroutine:
  
  - ``#include <wiringPi.h>`` to include the library in the code
- - ``wiringPiSetup()`` to initialise the library. this function must be called at the start of the programm
+ - ``wiringPiSetup()`` to initialise the library. this function must be called at the start of the program
  - ``pinMode(int pin, int mode)`` to set up one of the pin. The available mode are ``INPUT`` or output ``OUTPUT``. You must specify the wiringPi pin number and not the one written on the header. [Here](https://projects.drogon.net/raspberry-pi/wiringpi/pins/) you can find the right pin number.
  
 - ``digitalWrite(int pin, int value)`` to write ``HIGH`` (1) or ``LOW`` (0) to an output pin.
@@ -240,7 +238,7 @@ void my_interrupt()
 
 If we want the pi to comunicate with a microcontroller we will need two additional libraries: ASYNC and StreamDevice. With this two piece of software we will be able to setup a serial comunication between the epics ioc on the pi and the microcontroller. This is useful if you need to run a real time program on a more stable system; The pi will handle the IOC and will send to the microcontroller the parameter, while the microcontroller will execute the program.
 
-Let-s install the libraries. Enter in the ``~/Downloads`` folder and the download the files with this two command:
+Let's install the libraries. Enter in the ``~/Downloads`` folder and the download the files with this two command:
 
 ```shell
 wget http://aps.anl.gov/epics/download/modules/asyn4-28.tar.gz
@@ -252,20 +250,20 @@ After that go in your EPICS base (``~/base-3.14.12.7``) folder and create a new 
 cd ~/base
 mkdir modules
 ```
-The first library that we will install is ASYNC, because it-s required for StreamDevice. Extract the library and create a soft link to the folder with this two command:
+The first library that we will install is ASYNC, because it's required for StreamDevice. Extract the library and create a soft link to the folder with this two command:
 
 ```shell
 tar -zxf ~/Downloads/asyn4-28.tar.gz -C ~/base-3.14.12.7/modules/
 ln -s /home/pi/base-3.14.12.7/modules/asyn4-28 /home/pi/base-3.14.12.7/modules/asyn
 ```
 
-After that enter the async folder with ``cd ~/base-3.14.12.7/modules/async`` and edit the ``RELEASE`` file located in the ``configure`` folder using ``nano`` as always.
+After that enter the async folder with ``cd ~/base-3.14.12.7/modules/async`` and edit the ``RELEASE`` file located in the ``configure`` folder using ``nano``.
 -Comment out the IPAC line
 -Comment out the SNCSEQ line
 -Comment out the EPICS_BASE line and add the following line ``EPICS_BASE=/home/pi/base-3.14.12.7``
 After that in ``~/base-3.14.12.7/modules/async`` run ``make``.
 
-When this completes, the system is ready for installation of the Stream Device library. Create a new folder inside the modules and then extract there the library that we downloaded. after that run the ``makeBaseApp.pl`` script, with these commands:
+When this completes, the system is ready for installation of the Stream Device library. Create a new folder inside ``modules`` and then extract there the library that we downloaded. after that run the ``makeBaseApp.pl`` script, with these commands:
 
 ```shell
 mkdir /home/pi/base-3.14.12.7/modules/stream
@@ -307,7 +305,7 @@ get_value {
     ExtraInput = Ignore;
 }
 ```
-The first line tells EPICS how to terminate strings, and this matches the expectations of the Arduino Serial code. The function ``set_parameter`` tells epics to write something (in our case the letter "P" followed by an integer and a new line) in the serial bus, while the ``get_value`` tells epics to expect something (in our case the letter "R" followed by a string) from the serial bus. We will use this information later, in the microcontroller code. 
+The first line tells EPICS how to terminate strings. The function ``set_parameter`` tells epics to write something (in our case the letter "P" followed by an integer and a new line) in the serial bus, while the ``get_value`` tells epics to expect something (in our case the letter "R" followed by a string) from the serial bus. We will use this information later, in the microcontroller code. 
 
 Now we need a new database record that will store the parameter that we want to send to the microcontroller. Open ``my_database.db`` using Visual DCT and create a new analog output (ao) record called ``my_param``. Double click on it to open the properties and edit the DTYP to "stream" and the OUT to ``@my_protocol.proto set_parameter() $(PORT)``. Every time this record gets processed, the ``set_parameter()`` function defined in the proto file will be executed, with its output going in the serial port indicated (in this case ``$(PORT)``, we will set the right port in the next step).
 
@@ -348,7 +346,7 @@ asynSetOption("SERIALPORT",-1,"crtscts","N")
 dbLoadRecords("db/my_database.db","PORT='SERIALPORT'")
 ```
 
-These lines configure a serial connection called “SERIALPORT”, linked to /dev/ttyACM0 (the microcontroller should be connected to this port, but check if it's true), and then set all the options so that the serial communications works in the way that the Arduino expects. Now that this connection has been defined, it can be used in place of the $(PORT) variable referred to in the database definition file.
+Those lines configure a serial connection called “SERIALPORT”, linked to /dev/ttyACM0 (the microcontroller should be connected to this port, but check if it's true), and then set all the options so that the serial communications works in the way that the microcontroller expects. Now that this connection has been defined, it can be used in place of the $(PORT) variable referred to in the database definition file.
 
 In this same file (``st.cmd``), change any references to $(TOP) to ``/home/pi/my_app``, and any references to $(IOC) to ``iocmy_app``.
 
