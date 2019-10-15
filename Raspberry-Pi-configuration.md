@@ -8,7 +8,7 @@ After downloading the OS image we need to burn it on a micro SD card (suggested 
 Once the SD card is ready, we can start configuring the pi. First thing we need to do is insert the micro SD card in the its slot. 
 After that we can plug in the pi a mouse and keybord, as well as the monitor through the HDMI port. 
 
-The raspberry pi doesn't have a power button; to turn it on, jus plug the a micro USB cable using a proper power brick.
+The raspberry pi doesn't have a power button; to turn it on, just plug the micro USB cable using a proper power brick.
 
 Once the pi is booted up, follow the instruction to complete the configuration. Once that finished the pi will restart, and you will be good to go!
 
@@ -44,7 +44,7 @@ after this your visudo file will look like this:
   <img style="float: right;" src="https://i.imgur.com/QEgffBb.png" width="400">
 </p>
 
-After that exit pressing ``Ctrl + X`` and save the file pressing ``Y`` and then ``Enter``.
+Exit pressing ``Ctrl + X`` and save the file pressing ``Y`` and then ``Enter``.
 
 
 ### Shut down the device
