@@ -357,4 +357,4 @@ Finally go to ``~/my_app`` and ``make``.
 
 ## BPM Switch app download
 
-[Here](https://github.com/lorenzo-campana/bpm/blob/master/bpm_switch_epics_app.zip?raw=true) ypu can find the full EPICS app folder for the bpm switch project described in the next sections of the wiki.
+[Here](https://github.com/lorenzo-campana/bpm/blob/master/bpm_switch_epics_app.zip?raw=true) you can find the full EPICS app folder for the bpm switch project described in the next sections of the wiki.
