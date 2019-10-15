@@ -16,7 +16,7 @@ The default value of the letter for the parameters are:
 - **'C'** for ``cycles``: how many times the channels selected for AUTO mode are set as output.
 - **'Y'** for ``global_delay``: how long the program waits befor start switching after receiving the external trigger signal in AUTO mode.
 
-The code for the communication in put inside of an infinite loop in the main application; it waits for one or more bytes to come through the serial and then update the corresponding parameter. When you change the ``channel_select`` parameter when you are in MANUAL mode, the program will also change the output immediately.
+The code for the communication with the pi is inside an infinite loop in the main application; it waits for one or more bytes to come through the serial and then update the corresponding parameter. When you change the ``channel_select`` parameter and you are in MANUAL mode, the program will also change the output immediately.
 
 AUTO mode is instead implemented using interrupts. The program uses two different timer, both from the same CCU4 APP, connected to 2 time event interrupt. The timers are concatenated and they start when an external trigger signal connected to a pin interrupt arrives. We can see the timer structure in the following image:
 
@@ -38,7 +38,7 @@ The project will use various DAVE APP:
 Let's start with the easiest APP. Add the USBD_VCOM APP from the browser. DAVE will automatically add a USBD APP and connect it to the clock APP. The USB doesn't need any configuration, it's ready to use and you don't even need to wire any pin to it.
 
 ### Digital output
-For out project we will need 5 DIGITAL_IO APP; add them and rename them D0 to D4. Configure them all the same way as you can see in the following image:
+For our project we will need 5 DIGITAL_IO APP; add them and rename them D0 to D4. Configure them all the same way as you can see in the following image:
 
 <p align="center">
   <img style="float: right;" src="https://i.imgur.com/nyNTTya.png" width="400">
@@ -64,7 +64,7 @@ Double click on interrupt_dwell_time and change the setting in this way:
 
 ### Timer
 
-Add two TIMER APP. Rename one "timer_dwel_time" and the other "timer_global_delay". For each of them in the "General Setting"tab uncheck the "Start after initialization" option, while in the "Event Setting" tab check the "Time interval event" option. Now right click on one of them and select "HW Signal Connections". In the connections windows connect the timer with its corresponding interrupt, as you can see in the following images:
+Add two TIMER APP. Rename one "timer_dwel_time" and the other "timer_global_delay". For each of them in the "General Setting" tab uncheck the "Start after initialization" option, while in the "Event Setting" tab check the "Time interval event" option. Now right click on one of them and select "HW Signal Connections". In the connections windows connect the timer with its corresponding interrupt, as you can see in the following images:
 
 <p align="center">
   <img style="float: right;" src="https://i.imgur.com/6TECrfL.png" width="800">
